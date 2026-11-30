@@ -14,15 +14,17 @@ export class RuleViolation extends Error {}
 
 const NEXT: Record<Status, Status[]> = { todo: ["doing"], doing: ["todo", "done"], done: [] };
 
-export function createTask(db: DatabaseSync, input: { title: string; assignee?: string; estimateHours?: number }): Task {
+/** estimateHours comes straight from the request body, so it is checked as unknown (TASK-7). */
+export function createTask(db: DatabaseSync, input: { title: string; assignee?: string; estimateHours?: unknown }): Task {
   const title = input.title?.trim() ?? "";
   if (title.length < 1 || title.length > 120) throw new RuleViolation("title must be 1..120 characters");
-  if (input.estimateHours !== undefined && (input.estimateHours < 1 || input.estimateHours > 40)) {
-    throw new RuleViolation("estimateHours must be 1..40");
+  const hours = input.estimateHours;
+  if (hours !== undefined && !(typeof hours === "number" && Number.isInteger(hours) && hours >= 1 && hours <= 40)) {
+    throw new RuleViolation("estimateHours must be a whole number 1..40");
   }
   const result = db
     .prepare("insert into tasks (title, assignee, estimate_hours) values (?, ?, ?)")
-    .run(title, input.assignee ?? null, input.estimateHours ?? null);
+    .run(title, input.assignee ?? null, hours ?? null);
   return getTask(db, Number(result.lastInsertRowid))!;
 }
 
