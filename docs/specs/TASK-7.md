@@ -2,7 +2,7 @@
 
 - Ticket: [docs/tickets/TASK-7.md](https://github.com/skindyk/2026-spd-ws1-homework-starter/blob/main/docs/tickets/TASK-7.md)
 - Author: drafted by Claude Code (claude-opus-5-5), driven by @skindyk
-- Approval: **PENDING** — @skindyk
+- Approval: approved by @skindyk on 2026-11-30
 
 ## Behaviour
 
