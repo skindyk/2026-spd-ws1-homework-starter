@@ -25,7 +25,7 @@ Tiny Next.js 16 app: tasks with an API (`app/api/tasks`), SQLite via `node:sqlit
 
 ## Where to look
 
-- `.claude/rules/` — path rules (loaded automatically for `app/api/**`)
+- `.claude/rules/` — path rules (loaded automatically for `app/api/**`); `commits.md`: key, `Refs:`/`Assisted-by:`/`Evidence:` trailers, evidence order (CI trace gate enforces it)
 - `.claude/skills/add-task-field/` — adding/changing a task field (tests red → migration → rule → API → green)
 - `docs/ai/team-agreement.md` — what agents may do here and how it is verified
 - `docs/ai/handoff-template.md` — fill it in when you stop mid-task
