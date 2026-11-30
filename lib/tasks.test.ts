@@ -31,3 +31,20 @@ describe("tasks", () => {
     expect(() => moveTask(db, t.id, "done")).toThrow(RuleViolation);
   });
 });
+
+describe("estimateHours (TASK-7)", () => {
+  const message = "estimateHours must be a whole number 1..40";
+
+  it.each([1, 40])("accepts %j", (n) => {
+    expect(createTask(db, { title: "Estimate", estimateHours: n }).estimateHours).toBe(n);
+  });
+
+  it.each([0, 41, 1.5, "3", "abc", null])("rejects %j", (value) => {
+    expect(() => createTask(db, { title: "Estimate", estimateHours: value })).toThrow(new RuleViolation(message));
+    expect(listTasks(db)).toHaveLength(0);
+  });
+
+  it("stores null when estimateHours is omitted", () => {
+    expect(createTask(db, { title: "No estimate" }).estimateHours).toBeNull();
+  });
+});
